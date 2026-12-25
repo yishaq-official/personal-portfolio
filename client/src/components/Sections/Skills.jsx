@@ -14,6 +14,8 @@ const SKILLS_DATA = {
     { name: 'PostgreSQL / SQL', role: 'Relational Data', level: 75, badge: 'SQL', tone: 'light' },
     { name: 'REST & GraphQL', role: 'API Design', level: 85, badge: 'API', tone: 'charcoal' },
     { name: 'Python', role: 'Backend & Scripts', level: 80, badge: 'PY', tone: 'light' },
+    { name: 'Laravel', role: 'PHP Framework', level: 80, badge: 'LR', tone: 'dark' },
+    { name: 'Spring Boot', role: 'Java Backend', level: 75, badge: 'SB', tone: 'light' },
   ],
   Tools: [
     { name: 'Git / GitHub', role: 'Version Control', level: 90, badge: 'GIT', tone: 'dark' },
@@ -103,8 +105,12 @@ export default function Skills() {
             })}
           </div>
 
-          {/* 4-Column Skill Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[18px]">
+          {/* Skill Cards Grid */}
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-[18px] ${
+              SKILLS_DATA[activeCategory].length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+            }`}
+          >
             {SKILLS_DATA[activeCategory].map((skill, idx) => (
               <motion.article
                 key={`${activeCategory}-${skill.name}`}
