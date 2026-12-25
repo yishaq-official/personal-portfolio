@@ -32,10 +32,8 @@ function App() {
       {/* Experience Section (Full-bleed) */}
       <Experience />
 
-      {/* Projects Gallery Section */}
-      <div className="site-container">
-        <Projects />
-      </div>
+      {/* Projects Gallery Section (Full-bleed) */}
+      <Projects />
 
       {/* Contact Form Section */}
       <div className="site-container">
