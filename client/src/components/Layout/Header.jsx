@@ -1,120 +1,146 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
+
+const NAV_LINKS = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Contact', href: '#contact' },
+];
+
+const RESUME_HREF = 'mailto:yishaq.official@gmail.com?subject=Request%20for%20Resume';
 
 export default function Header() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeHref, setActiveHref] = useState('#home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  // Monitor scroll for progress indicator & adding background blur
   useEffect(() => {
-    const handleScroll = () => {
-      // Background scroll check
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY + 140;
+      let current = '#home';
+
+      for (const link of NAV_LINKS) {
+        const el = document.querySelector(link.href);
+        if (el && el.offsetTop <= scrollY) {
+          current = link.href;
+        }
       }
 
-      // Scroll progress percentage
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const progress = (window.scrollY / totalScroll) * 100;
-        setScrollProgress(progress);
-      }
+      setActiveHref(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveSection);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
     const element = document.querySelector(href);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    setMobileMenuOpen(false);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+    if (element) {
+      e.preventDefault();
+      const headerOffset = 76;
+      const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+      setActiveHref(href);
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   return (
-    <header
-      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-bg-card/85 backdrop-blur-md border-b border-border-subtle py-3 shadow-sm'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      {/* Scroll Progress Bar */}
-      <div
-        className="absolute top-0 left-0 h-[3px] bg-gradient-to-r from-accent-primary to-accent-secondary transition-all duration-75"
-        style={{ width: `${scrollProgress}%` }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo/Name */}
+    <header className="sticky top-0 z-50 bg-white/88 backdrop-blur-md border-b border-border-line">
+      <div className="site-container h-[76px] flex items-center justify-between gap-5">
+        {/* Brand */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
-          className="text-xl font-display font-extrabold tracking-tight text-text-primary hover:opacity-85 transition-opacity"
+          className="flex items-center gap-3 shrink-0"
+          aria-label="Yishaq Damtew — Home"
         >
-          yishaq<span className="text-gradient">.dev</span>
+          <span className="text-[1.5rem] font-extrabold tracking-[-0.06em] leading-none text-ink">
+            Y<span className="text-ink-muted">D</span>
+          </span>
+          <span className="flex flex-col leading-[1.15]">
+            <strong className="text-[0.9rem] font-bold text-ink">Yishaq Damtew</strong>
+            <small className="text-[0.7rem] text-ink-muted">Software Developer</small>
+          </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-sm font-medium text-text-secondary hover:text-accent-primary transition-colors duration-200"
-            >
-              {link.name}
-            </a>
-          ))}
+        {/* Primary Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-[30px]" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeHref === link.href;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`relative py-1.5 text-[0.86rem] transition-colors duration-200 ${
+                  isActive
+                    ? 'text-ink font-semibold'
+                    : 'text-ink-muted font-medium hover:text-ink'
+                }`}
+              >
+                {link.name}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] bg-ink"
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Utility Actions */}
-        <div className="flex items-center space-x-3 md:hidden">
-          {/* Mobile hamburger menu trigger */}
+        {/* Actions */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a href={RESUME_HREF} className="btn btn-primary btn-sm hidden sm:inline-flex">
+            Download Resume
+            <Download className="w-3.5 h-3.5" strokeWidth={2.4} />
+          </a>
+
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl hover:bg-border-subtle transition-all duration-200 cursor-pointer text-text-secondary hover:text-text-primary"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden w-9 h-9 rounded-full border border-border-strong bg-white flex items-center justify-center text-ink hover:bg-ink hover:text-white hover:border-ink transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 glass-panel border-b border-border-subtle p-6 animate-fade-in shadow-xl flex flex-col space-y-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-base font-semibold text-text-primary py-2 hover:text-accent-primary transition-colors duration-200"
-            >
-              {link.name}
+        <div className="lg:hidden bg-white border-t border-border-line shadow-md">
+          <nav className="site-container py-5 flex flex-col gap-1" aria-label="Mobile navigation">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className={`py-2.5 px-3 rounded-lg text-[0.92rem] transition-colors ${
+                    isActive
+                      ? 'bg-surface-muted text-ink font-semibold'
+                      : 'text-ink-muted hover:bg-surface-soft hover:text-ink font-medium'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+
+            <a href={RESUME_HREF} className="btn btn-primary btn-sm mt-3 w-full sm:hidden">
+              Download Resume
+              <Download className="w-3.5 h-3.5" strokeWidth={2.4} />
             </a>
-          ))}
+          </nav>
         </div>
       )}
     </header>
