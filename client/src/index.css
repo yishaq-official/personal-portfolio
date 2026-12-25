@@ -12,17 +12,6 @@
   --color-surface-muted: var(--accent-soft);
   --color-dark-banner: var(--dark-banner);
 
-  /* Temporary monochrome aliases for sections pending redesign */
-  --color-accent-primary: var(--ink);
-  --color-accent-secondary: var(--ink-secondary);
-  --color-accent-glow: var(--accent-soft);
-  --color-bg-site: var(--bg);
-  --color-bg-card: var(--bg);
-  --color-bg-elevated: var(--bg-soft);
-  --color-text-primary: var(--ink);
-  --color-text-secondary: var(--ink-muted);
-  --color-border-subtle: var(--border);
-
   /* Typography */
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,17 +37,6 @@
   --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.08);
   --radius-md: 14px;
   --radius-lg: 20px;
-
-  /* Compatibility aliases for sections pending Phases 3–9 */
-  --accent-primary: var(--ink);
-  --accent-secondary: var(--ink-secondary);
-  --accent-glow: var(--accent-soft);
-  --bg-site: var(--bg);
-  --bg-card: var(--bg);
-  --bg-elevated: var(--bg-soft);
-  --text-primary: var(--ink);
-  --text-secondary: var(--ink-muted);
-  --border-subtle: var(--border);
 }
 
 /* ==========================================================================
@@ -258,30 +236,16 @@
   background-size: 14px 14px;
 }
 
-/* ==========================================================================
-   Temporary Monochrome Helpers (for sections pending Phases 5–9)
-   ========================================================================== */
-.glass-panel {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.hero-panel {
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-}
-
-.premium-card {
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.premium-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--ink);
-  box-shadow: var(--shadow-md);
-}
-
-.text-gradient {
-  color: var(--ink-muted);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
