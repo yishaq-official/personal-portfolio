@@ -56,6 +56,7 @@ const isOldPlaceholderTimeline = (items) => (
 export default function Experience() {
   const [experiences, setExperiences] = useState(fallbackExperiences);
   const [loading, setLoading] = useState(true);
+  const [expandedIds, setExpandedIds] = useState({ 1: true });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -87,9 +88,6 @@ export default function Experience() {
     };
   }, []);
 
-  // Track expanded cards
-  const [expandedIds, setExpandedIds] = useState({ 1: true }); // Default first open
-
   const toggleExpand = (id) => {
     setExpandedIds((prev) => ({
       ...prev,
@@ -98,99 +96,127 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-20 border-t border-border-subtle w-full flex flex-col gap-12 text-left">
-      {/* Title */}
-      <div className="space-y-3">
-        <h2 className="text-3xl font-display font-extrabold text-text-primary">
-          Work & <span className="text-gradient">Education</span>
-        </h2>
-        <div className="h-1 w-12 bg-accent-primary rounded-full" />
-      </div>
-
-      {/* Timeline Tree Wrapper */}
-      {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 gap-3 text-text-secondary select-none">
-          <Loader2 className="w-8 h-8 animate-spin text-accent-primary" />
-          <p className="text-sm font-semibold">Synchronizing timeline from API...</p>
+    <section
+      id="experience"
+      className="bg-white border-b border-border-line py-20 lg:py-24"
+    >
+      <div className="site-container flex flex-col gap-12">
+        {/* Section Header */}
+        <div className="max-w-xl">
+          <p className="eyebrow mb-3">JOURNEY</p>
+          <h2 className="section-title mb-3">Work &amp; Education</h2>
+          <p className="section-desc">
+            Roles, internships, and academic milestones shaping how I design and
+            ship production software.
+          </p>
         </div>
-      ) : (
-        <div className="relative border-l border-border-subtle ml-4 sm:ml-8 pl-8 sm:pl-10 space-y-12 max-w-4xl">
-          {experiences.map((exp, idx) => {
-            const isExpanded = !!expandedIds[exp.id];
-            return (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="relative"
-              >
-                {/* Timeline Icon Anchor Node */}
-                <div className="absolute -left-[45px] sm:-left-[53px] top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-bg-elevated border-2 border-accent-primary flex items-center justify-center shadow-md z-10 text-accent-primary">
-                  {exp.type === 'work' ? (
-                    <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />
-                  ) : (
-                    <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
-                  )}
-                </div>
 
-                {/* Experience Card */}
-                <div
-                  onClick={() => toggleExpand(exp.id)}
-                  className={`premium-card glass-panel p-5 sm:p-6 rounded-2xl border cursor-pointer ${
-                    isExpanded ? 'border-accent-primary/40' : 'border-border-subtle hover:border-accent-primary/50'
-                  }`}
+        {/* Timeline */}
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-16 gap-3 text-ink-muted select-none">
+            <Loader2 className="w-7 h-7 animate-spin text-ink" />
+            <p className="text-[0.86rem] font-medium">Loading timeline...</p>
+          </div>
+        ) : (
+          <div className="relative border-l border-border-line ml-4 sm:ml-5 pl-8 sm:pl-10 space-y-6 max-w-4xl">
+            {experiences.map((exp, idx) => {
+              const isExpanded = !!expandedIds[exp.id];
+              return (
+                <motion.div
+                  key={exp.id}
+                  initial={{ opacity: 0, x: -18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative"
                 >
-                  {/* Header Information */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border-subtle/40">
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-display font-extrabold text-text-primary">
-                        {exp.role}
-                      </h3>
-                      <p className="text-sm font-semibold text-accent-primary font-sans">
-                        {exp.company}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-text-secondary font-mono bg-bg-site/60 border border-border-subtle py-1 px-3 rounded-full w-fit">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {exp.duration}
-                    </div>
-                  </div>
-
-                  {/* Collapsible Achievement Details */}
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <ul className="list-disc pl-5 pt-4 space-y-2.5 text-text-secondary font-sans text-sm sm:text-base leading-relaxed">
-                          {exp.description.map((bullet, bIdx) => (
-                            <li key={bIdx} className="marker:text-accent-primary pl-1">
-                              {bullet}
-                            </li>
-                          ))}
-                        </ul>
-                      </motion.div>
+                  {/* Node Anchor */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute -left-[49px] sm:-left-[61px] top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-colors duration-200 z-10 ${
+                      isExpanded
+                        ? 'bg-ink border-ink text-white shadow-[0_6px_16px_rgba(0,0,0,0.14)]'
+                        : 'bg-white border-border-strong text-ink'
+                    }`}
+                  >
+                    {exp.type === 'work' ? (
+                      <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.2} />
+                    ) : (
+                      <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.2} />
                     )}
-                  </AnimatePresence>
-
-                  {/* Toggle Expansion Bar */}
-                  <div className="flex justify-center pt-3 mt-3 border-t border-border-subtle/30 text-text-secondary hover:text-accent-primary transition-colors text-xs font-semibold gap-1 items-center">
-                    <span>{isExpanded ? 'Collapse Details' : 'Expand Details'}</span>
-                    {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      )}
+
+                  {/* Accordion Card */}
+                  <article
+                    className={`bg-white border rounded-[14px] transition-all duration-200 ${
+                      isExpanded
+                        ? 'border-ink shadow-[0_12px_28px_rgba(0,0,0,0.06)]'
+                        : 'border-border-line hover:border-ink hover:shadow-[0_4px_14px_rgba(0,0,0,0.04)]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(exp.id)}
+                      aria-expanded={isExpanded}
+                      className="w-full text-left p-5 sm:p-6 flex flex-col gap-3 cursor-pointer"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div>
+                          <h3 className="text-[1.05rem] sm:text-[1.15rem] font-bold text-ink tracking-[-0.015em]">
+                            {exp.role}
+                          </h3>
+                          <p className="text-[0.86rem] font-medium text-ink-muted mt-0.5">
+                            {exp.company}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-semibold text-ink-secondary bg-surface-muted border border-border-line py-1 px-3 rounded-full">
+                            <Calendar className="w-3 h-3" strokeWidth={2.2} />
+                            {exp.duration}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="w-7 h-7 rounded-full border border-border-line bg-surface-soft text-ink grid place-items-center"
+                          >
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: 'easeInOut' }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-border-line">
+                            <ul className="list-disc pl-5 pt-4 space-y-2 text-ink-secondary text-[0.9rem] leading-[1.65]">
+                              {exp.description.map((bullet, bIdx) => (
+                                <li key={bIdx} className="marker:text-ink pl-1">
+                                  {bullet}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </article>
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
