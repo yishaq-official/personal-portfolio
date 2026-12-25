@@ -20,19 +20,29 @@ function App() {
   return (
     <Layout>
       {/* Hero Section */}
-      <Hero />
+      <div className="site-container">
+        <Hero />
+      </div>
 
       {/* About Section */}
-      <About />
+      <div className="site-container">
+        <About />
+      </div>
 
       {/* Experience Section */}
-      <Experience />
+      <div className="site-container">
+        <Experience />
+      </div>
 
       {/* Projects Gallery Section */}
-      <Projects />
+      <div className="site-container">
+        <Projects />
+      </div>
 
       {/* Contact Form Section */}
-      <Contact />
+      <div className="site-container">
+        <Contact />
+      </div>
     </Layout>
   );
 }

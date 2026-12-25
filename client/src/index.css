@@ -1,314 +1,287 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-glow: var(--accent-glow);
-  --color-bg-site: var(--bg-site);
-  --color-bg-card: var(--bg-card);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-border-subtle: var(--border-subtle);
-  
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'Fira Code', ui-monospace, monospace;
+  /* Monochrome Editorial Palette */
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-line: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--bg);
+  --color-surface-soft: var(--bg-soft);
+  --color-surface-muted: var(--accent-soft);
+  --color-dark-banner: var(--dark-banner);
+
+  /* Temporary monochrome aliases for sections pending redesign */
+  --color-accent-primary: var(--ink);
+  --color-accent-secondary: var(--ink-secondary);
+  --color-accent-glow: var(--accent-soft);
+  --color-bg-site: var(--bg);
+  --color-bg-card: var(--bg);
+  --color-bg-elevated: var(--bg-soft);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-muted);
+  --color-border-subtle: var(--border);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-handwritten: "Caveat", cursive;
 }
 
 /* ==========================================================================
-   Theme variables & Custom Accents
+   Monochrome Light Design Tokens
    ========================================================================== */
 :root {
-  --bg-site: #f7f8fb;
-  --bg-card: rgba(255, 255, 255, 0.76);
-  --bg-elevated: rgba(255, 255, 255, 0.9);
-  --text-primary: #101624;
-  --text-secondary: #526071;
-  --border-subtle: rgba(196, 205, 220, 0.72);
-  --surface-highlight: rgba(255, 255, 255, 0.72);
-  --ambient-line: rgba(15, 23, 42, 0.06);
-  --shadow-soft: 0 24px 80px rgba(20, 30, 52, 0.12);
-  --shadow-crisp: 0 12px 32px rgba(20, 30, 52, 0.12);
-  
-  /* Default: Violet Theme */
-  --accent-primary: #8b5cf6;
-  --accent-secondary: #a78bfa;
-  --accent-glow: rgba(139, 92, 246, 0.12);
-}
+  color-scheme: light;
+  --ink: #09090b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --accent-soft: #f4f4f5;
+  --dark-banner: #09090b;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.08);
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
-html.dark {
-  --bg-site: #070a12;
-  --bg-card: rgba(12, 18, 31, 0.72);
-  --bg-elevated: rgba(18, 26, 42, 0.88);
-  --text-primary: #f4f7fb;
-  --text-secondary: #a2adbd;
-  --border-subtle: rgba(102, 119, 145, 0.24);
-  --surface-highlight: rgba(255, 255, 255, 0.08);
-  --ambient-line: rgba(255, 255, 255, 0.06);
-  --shadow-soft: 0 32px 100px rgba(0, 0, 0, 0.45);
-  --shadow-crisp: 0 16px 42px rgba(0, 0, 0, 0.36);
-  
-  /* Default dark: Violet Theme */
-  --accent-primary: #a78bfa;
-  --accent-secondary: #c084fc;
-  --accent-glow: rgba(167, 139, 250, 0.15);
-}
-
-/* Accent overrides - Indigo */
-html[data-accent="indigo"] {
-  --accent-primary: #4f46e5;
-  --accent-secondary: #6366f1;
-  --accent-glow: rgba(79, 70, 229, 0.12);
-}
-html.dark[data-accent="indigo"] {
-  --accent-primary: #818cf8;
-  --accent-secondary: #a5b4fc;
-  --accent-glow: rgba(129, 140, 248, 0.15);
-}
-
-/* Accent overrides - Emerald */
-html[data-accent="emerald"] {
-  --accent-primary: #059669;
-  --accent-secondary: #10b981;
-  --accent-glow: rgba(5, 150, 105, 0.12);
-}
-html.dark[data-accent="emerald"] {
-  --accent-primary: #34d399;
-  --accent-secondary: #6ee7b7;
-  --accent-glow: rgba(52, 211, 153, 0.15);
-}
-
-/* Accent overrides - Rose */
-html[data-accent="rose"] {
-  --accent-primary: #e11d48;
-  --accent-secondary: #f43f5e;
-  --accent-glow: rgba(225, 29, 72, 0.12);
-}
-html.dark[data-accent="rose"] {
-  --accent-primary: #fb7185;
-  --accent-secondary: #fda4af;
-  --accent-glow: rgba(251, 113, 133, 0.15);
-}
-
-/* Accent overrides - Amber */
-html[data-accent="amber"] {
-  --accent-primary: #d97706;
-  --accent-secondary: #f59e0b;
-  --accent-glow: rgba(217, 119, 6, 0.12);
-}
-html.dark[data-accent="amber"] {
-  --accent-primary: #fbbf24;
-  --accent-secondary: #fcd34d;
-  --accent-glow: rgba(251, 191, 36, 0.15);
-}
-
-/* Accent overrides - Violet */
-html[data-accent="violet"] {
-  --accent-primary: #7c3aed;
-  --accent-secondary: #8b5cf6;
-  --accent-glow: rgba(124, 58, 237, 0.12);
-}
-html.dark[data-accent="violet"] {
-  --accent-primary: #a78bfa;
-  --accent-secondary: #c084fc;
-  --accent-glow: rgba(167, 139, 250, 0.15);
+  /* Compatibility aliases for sections pending Phases 3–9 */
+  --accent-primary: var(--ink);
+  --accent-secondary: var(--ink-secondary);
+  --accent-glow: var(--accent-soft);
+  --bg-site: var(--bg);
+  --bg-card: var(--bg);
+  --bg-elevated: var(--bg-soft);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --border-subtle: var(--border);
 }
 
 /* ==========================================================================
-   Base Styles & Scrollbar Customization
+   Base Styles
    ========================================================================== */
-body {
-  background:
-    linear-gradient(115deg, color-mix(in srgb, var(--accent-glow) 55%, transparent) 0%, transparent 28%),
-    linear-gradient(245deg, rgba(20, 184, 166, 0.08) 0%, transparent 30%),
-    linear-gradient(180deg, var(--bg-site) 0%, color-mix(in srgb, var(--bg-site) 88%, #ffffff 12%) 100%);
-  background-color: var(--bg-site);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
 
-html.dark body {
-  background:
-    linear-gradient(118deg, color-mix(in srgb, var(--accent-glow) 80%, transparent) 0%, transparent 32%),
-    linear-gradient(248deg, rgba(20, 184, 166, 0.08) 0%, transparent 34%),
-    linear-gradient(180deg, #05070d 0%, var(--bg-site) 52%, #090d16 100%);
-}
+  body {
+    color: var(--ink);
+    background-color: var(--bg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-site);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
-}
+  ::selection {
+    background-color: var(--ink);
+    color: #ffffff;
+  }
 
-/* Custom selection */
-::selection {
-  background-color: var(--accent-glow);
-  color: var(--accent-primary);
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-soft);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-muted);
+  }
 }
 
 /* ==========================================================================
-   Utilities & Animations
+   Shared Layout & Editorial Utilities
+   ========================================================================== */
+.site-container {
+  width: min(1160px, 92%);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.eyebrow-dark {
+  color: var(--ink-secondary);
+}
+
+.eyebrow-muted {
+  color: #a1a1aa;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.section-desc {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  max-width: 48ch;
+  line-height: 1.7;
+}
+
+.handwritten {
+  font-family: var(--font-handwritten);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  line-height: 1.05;
+}
+
+/* ==========================================================================
+   Buttons & Social Icons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.btn-primary:hover {
+  background: #27272a;
+  border-color: #27272a;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: var(--bg-soft);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn-outline-dark:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.btn-inverted {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.btn-inverted:hover {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-btn:hover {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   Background Patterns
+   ========================================================================== */
+.hero-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.25) 2px, transparent 2px);
+  background-size: 14px 14px;
+}
+
+/* ==========================================================================
+   Temporary Monochrome Helpers (for sections pending Phases 5–9)
    ========================================================================== */
 .glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-crisp);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.app-atmosphere {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(90deg, transparent 0 18px, var(--ambient-line) 18px 19px, transparent 19px 100%),
-    linear-gradient(0deg, transparent 0 18px, var(--ambient-line) 18px 19px, transparent 19px 100%);
-  background-size: 96px 96px;
-  mask-image: linear-gradient(to bottom, black 0%, black 64%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 64%, transparent 100%);
-}
-
-.app-atmosphere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.44;
-  background:
-    linear-gradient(120deg, transparent 0%, color-mix(in srgb, var(--accent-primary) 18%, transparent) 42%, transparent 72%),
-    repeating-linear-gradient(135deg, transparent 0 20px, rgba(255, 255, 255, 0.035) 20px 21px);
+.hero-panel {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
 }
 
 .premium-card {
-  position: relative;
-  isolation: isolate;
-  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease, background 240ms ease;
-}
-
-.premium-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  background: linear-gradient(135deg, var(--surface-highlight), transparent 44%, color-mix(in srgb, var(--accent-primary) 12%, transparent));
-  transition: opacity 240ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .premium-card:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent-primary) 44%, var(--border-subtle));
-  box-shadow: var(--shadow-soft);
-}
-
-.premium-card:hover::before {
-  opacity: 1;
-}
-
-.hero-panel {
-  position: relative;
-  background:
-    linear-gradient(145deg, var(--bg-elevated), var(--bg-card)),
-    linear-gradient(120deg, color-mix(in srgb, var(--accent-primary) 14%, transparent), transparent);
-  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--surface-highlight);
-}
-
-.hero-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(90deg, transparent 0 11px, var(--ambient-line) 11px 12px),
-    linear-gradient(0deg, transparent 0 11px, var(--ambient-line) 11px 12px);
-  background-size: 24px 24px;
-  opacity: 0.36;
-  mask-image: linear-gradient(to bottom, black, transparent 76%);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 76%);
-}
-
-.eyebrow-chip {
-  background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-elevated));
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border-subtle));
-  box-shadow: inset 0 1px 0 var(--surface-highlight);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, var(--accent-primary), #14b8a6 48%, var(--accent-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Floating custom cursor container */
-.custom-cursor {
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--accent-primary);
-  background-color: var(--accent-glow);
-  border-radius: 50%;
-  position: fixed;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 9999;
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
-}
-
-.custom-cursor-hover {
-  width: 44px;
-  height: 44px;
-  background-color: rgba(var(--accent-primary), 0.1);
-  border-color: var(--accent-secondary);
-}
-
-/* CLI Text cursor blink */
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.cli-cursor {
-  display: inline-block;
-  width: 8px;
-  height: 15px;
-  background-color: var(--accent-primary);
-  animation: blink 1s step-end infinite;
-}
-
-/* Mesh Backdrop Grid Animation */
-@keyframes moveMesh {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-40px); }
-}
-
-.mesh-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, black 0%, black 54%, transparent 92%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 54%, transparent 92%);
-  animation: moveMesh 8s linear infinite;
-}
-
-/* Disable default cursor on desktop when custom cursor is active */
-@media (min-width: 768px) {
-  html[data-custom-cursor="true"],
-  html[data-custom-cursor="true"] * {
-    cursor: none !important;
-  }
+  color: var(--ink-muted);
 }
