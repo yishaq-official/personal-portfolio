@@ -19,10 +19,8 @@ function App() {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <div className="site-container">
-        <Hero />
-      </div>
+      {/* Hero Section (Full-bleed) */}
+      <Hero />
 
       {/* About Section */}
       <div className="site-container">
