@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Settings, Sun, Moon } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { Menu, X } from 'lucide-react';
 
-export default function Header({ onOpenSettings }) {
-  const { theme, toggleTheme } = useTheme();
+export default function Header() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +34,6 @@ export default function Header({ onOpenSettings }) {
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
-    { name: 'Terminal', href: '#terminal' },
   ];
 
   const handleLinkClick = (e, href) => {
@@ -94,27 +91,11 @@ export default function Header({ onOpenSettings }) {
         </nav>
 
         {/* Utility Actions */}
-        <div className="flex items-center space-x-3">
-          {/* Quick theme switcher (Desktop only) */}
-          <button
-            onClick={toggleTheme}
-            className="hidden md:flex p-2 rounded-xl hover:bg-border-subtle transition-all duration-200 cursor-pointer text-text-secondary hover:text-text-primary"
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-          >
-            {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-          </button>          {/* Configuration menu button */}
-          <button
-            onClick={onOpenSettings}
-            className="p-2 rounded-xl hover:bg-border-subtle transition-all duration-200 cursor-pointer text-text-secondary hover:text-text-primary"
-            title="Customization Settings"
-          >
-            <Settings className="w-5 h-5 hover:rotate-45 transition-transform duration-300" />
-          </button>
-
+        <div className="flex items-center space-x-3 md:hidden">
           {/* Mobile hamburger menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl hover:bg-border-subtle transition-all duration-200 cursor-pointer md:hidden text-text-secondary hover:text-text-primary"
+            className="p-2 rounded-xl hover:bg-border-subtle transition-all duration-200 cursor-pointer text-text-secondary hover:text-text-primary"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
