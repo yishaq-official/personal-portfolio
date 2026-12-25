@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Layout from './components/Layout/Layout.jsx';
 import Hero from './components/Sections/Hero.jsx';
+import Skills from './components/Sections/Skills.jsx';
 import About from './components/Sections/About.jsx';
 import Experience from './components/Sections/Experience.jsx';
 import Projects from './components/Sections/Projects.jsx';
@@ -21,6 +22,9 @@ function App() {
     <Layout>
       {/* Hero Section (Full-bleed) */}
       <Hero />
+
+      {/* Skills Section (Full-bleed) */}
+      <Skills />
 
       {/* About Section */}
       <div className="site-container">
