@@ -26,10 +26,8 @@ function App() {
       {/* Skills Section (Full-bleed) */}
       <Skills />
 
-      {/* About Section */}
-      <div className="site-container">
-        <About />
-      </div>
+      {/* About Section (Full-bleed) */}
+      <About />
 
       {/* Experience Section */}
       <div className="site-container">

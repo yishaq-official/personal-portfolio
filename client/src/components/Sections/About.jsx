@@ -1,137 +1,151 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Briefcase, Code } from 'lucide-react';
+import { Code2, ArrowRight } from 'lucide-react';
+
+const STATS = [
+  { value: '3+', label: 'Years Experience' },
+  { value: '20+', label: 'Projects Completed' },
+  { value: '15+', label: 'Contributions' },
+];
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState('Frontend');
-
-  const stats = [
-    { label: 'Years Experience', value: '3+', icon: <Award className="w-5 h-5 text-accent-primary" /> },
-    { label: 'Projects Completed', value: '20+', icon: <Briefcase className="w-5 h-5 text-accent-primary" /> },
-    { label: 'Contributions', value: '15+', icon: <Code className="w-5 h-5 text-accent-primary" /> },
-  ];
-
-  const skillsData = {
-    Frontend: [
-      { name: 'React (18/19)', level: 90 },
-      { name: 'TypeScript / JavaScript', level: 85 },
-      { name: 'Tailwind CSS (v3/v4)', level: 95 },
-      { name: 'Next.js / Vite', level: 80 },
-    ],
-    Backend: [
-      { name: 'Node.js / Express', level: 80 },
-      { name: 'PostgreSQL / SQL', level: 75 },
-      { name: 'REST & GraphQL APIs', level: 85 },
-      { name: 'Python', level: 80 },
-    ],
-    Tools: [
-      { name: 'Git / GitHub', level: 90 },
-      { name: 'Docker / Containers', level: 75 },
-      { name: 'Linux OS / Bash', level: 90 },
-      { name: 'Figma / UI Design', level: 85 },
-    ],
-    Cloud: [
-      { name: 'AWS (EC2, S3, Lambda)', level: 65 },
-      { name: 'Docker & Docker Compose', level: 75 },
-      { name: 'CI/CD Pipelines', level: 70 },
-      { name: 'Nginx / Reverse Proxy', level: 68 },
-    ]
+  const handleScrollToContact = (e) => {
+    const element = document.querySelector('#contact');
+    if (element) {
+      e.preventDefault();
+      const offsetPosition = element.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    }
   };
 
   return (
-    <section id="about" className="py-20 border-t border-border-subtle w-full flex flex-col gap-12 text-left">
-      {/* Title */}
-      <div className="space-y-3">
-        <h2 className="text-3xl font-display font-extrabold text-text-primary">
-          About <span className="text-gradient">Me</span>
-        </h2>
-        <div className="h-1 w-12 bg-accent-primary rounded-full" />
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-        {/* Left Column: Narrative & Stats Grid */}
-        <div className="w-full lg:w-[45%] space-y-8">
-          <p className="text-text-secondary leading-relaxed font-sans text-base sm:text-lg">
-            I am a passionate developer with a strong foundation in frontend and backend technologies. I enjoy solving algorithmic challenges, crafting beautiful user experiences, and setting up scalable dev workflows.
-          </p>
-          <p className="text-text-secondary leading-relaxed font-sans text-base">
-            My journey in software engineering is driven by continuous learning and sharing my knowledge with the developer community. When I'm not coding, I'm usually building mechanical keyboards, photographing landscapes, or refining my coffee brewing.
-          </p>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-4">
-            {stats.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="premium-card glass-panel p-4 rounded-xl border border-border-subtle flex flex-col items-center justify-center text-center space-y-2"
-              >
-                <div className="p-2 rounded-xl bg-accent-glow">
-                  {stat.icon}
-                </div>
-                <span className="text-2xl font-display font-extrabold text-text-primary">
-                  {stat.value}
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold text-text-secondary uppercase tracking-wider leading-tight">
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
+    <section
+      id="about"
+      className="bg-surface-soft border-y border-border-line py-20 lg:py-24"
+    >
+      <div className="site-container grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
+        {/* Left Visual Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex justify-center p-5"
+        >
+          {/* Handwritten Note */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block handwritten absolute top-2 left-2 text-[1.3rem] -rotate-[10deg] z-[4] select-none pointer-events-none"
+          >
+            Problem
+            <br />
+            Solver
+            <svg width="34" height="24" viewBox="0 0 40 30" fill="none" className="mt-0.5">
+              <path
+                d="M4 4C12 18 24 22 35 19"
+                stroke="#09090b"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M29 13L36 19L30 25"
+                stroke="#09090b"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
-        </div>
 
-        {/* Right Column: Skills Panel */}
-        <div className="w-full lg:w-[55%] hero-panel rounded-2xl border border-border-subtle p-6 sm:p-8 space-y-6 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border-subtle pb-4">
-            <h3 className="text-lg font-display font-bold text-text-primary flex items-center gap-2">
-              <Code className="w-5 h-5 text-accent-primary" />
-              Technical Skills
-            </h3>
-            
-            {/* Category Tab selectors */}
-            <div className="glass-panel flex space-x-1 p-1 rounded-xl overflow-x-auto whitespace-nowrap scrollbar-hide">
-              {Object.keys(skillsData).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveTab(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                    activeTab === cat
-                      ? 'bg-accent-primary text-white shadow-md'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-border-subtle/40'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+          {/* Tilted Dark Accent Card */}
+          <div
+            aria-hidden="true"
+            className="absolute right-4 sm:right-6 bottom-12 sm:bottom-14 w-[170px] sm:w-[190px] h-[190px] sm:h-[210px] bg-[#18181b] rounded-[28px] rotate-[10deg] z-[1]"
+          />
+
+          {/* Framed Real Photo */}
+          <div className="relative z-[2] w-[350px] max-w-full aspect-[1/0.96] rounded-[24px] overflow-hidden border border-border-strong bg-surface-muted shadow-[0_16px_36px_rgba(0,0,0,0.08)]">
+            <img
+              src="/about-photo.jpg"
+              alt="Yishaq Damtew — Software Developer"
+              className="w-full h-full object-cover object-top grayscale contrast-[1.06]"
+            />
+          </div>
+
+          {/* Floating Experience Badge */}
+          <div className="absolute left-1 sm:left-4 bottom-4 sm:bottom-6 z-[3] flex items-center gap-3 bg-white border border-border-strong px-4 sm:px-5 py-3 sm:py-3.5 rounded-[14px] shadow-[0_16px_36px_rgba(0,0,0,0.08)]">
+            <span
+              aria-hidden="true"
+              className="w-[38px] h-[38px] rounded-full bg-ink text-white grid place-items-center shrink-0"
+            >
+              <Code2 className="w-4 h-4" strokeWidth={2.4} />
+            </span>
+            <div className="leading-tight">
+              <strong className="block text-[1.15rem] font-extrabold text-ink">
+                3+
+              </strong>
+              <small className="text-[0.72rem] text-ink-muted">
+                Years of Experience
+              </small>
             </div>
           </div>
+        </motion.div>
 
-          {/* Active Skills List */}
-          <div className="space-y-5">
-            {skillsData[activeTab].map((skill, idx) => (
-              <div key={skill.name} className="premium-card rounded-xl border border-border-subtle/50 bg-bg-site/35 p-4 space-y-2">
-                <div className="flex justify-between items-center text-sm font-medium">
-                  <span className="text-text-primary font-sans">{skill.name}</span>
-                  <span className="text-accent-primary font-mono">{skill.level}%</span>
-                </div>
-                
-                {/* Progress bar wrapper */}
-                <div className="w-full h-2.5 bg-border-subtle/50 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: 'easeOut', delay: idx * 0.05 }}
-                    className="h-full bg-gradient-to-r from-accent-primary to-accent-secondary rounded-full"
-                  />
-                </div>
+        {/* Right Content Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+        >
+          {/* Decorative Dot Pattern */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block dot-pattern absolute top-0 right-0 w-[66px] h-[52px]"
+          />
+
+          <p className="eyebrow eyebrow-dark mb-3">ABOUT ME</p>
+          <h2 className="section-title mb-4">
+            I&apos;m Yishaq Damtew
+            <br />
+            <span className="font-normal text-ink-muted">Software Developer</span>
+          </h2>
+
+          <p className="section-desc mb-4">
+            I am a passionate developer with a strong foundation in frontend and
+            backend technologies. I enjoy solving algorithmic challenges, crafting
+            clean user experiences, and setting up scalable dev workflows.
+          </p>
+          <p className="section-desc">
+            My journey in software engineering is driven by continuous learning
+            and sharing knowledge with the developer community. When I&apos;m not
+            coding, I enjoy building mechanical keyboards, photographing
+            landscapes, and refining my coffee brewing.
+          </p>
+
+          {/* Horizontal Stats Row */}
+          <div className="flex flex-wrap gap-8 sm:gap-11 my-8 py-5 border-y border-border-line">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <strong className="block text-[1.55rem] font-extrabold tracking-[-0.02em] text-ink leading-tight">
+                  {stat.value}
+                </strong>
+                <span className="text-[0.76rem] text-ink-muted">
+                  {stat.label}
+                </span>
               </div>
             ))}
           </div>
-        </div>
+
+          <a
+            href="#contact"
+            onClick={handleScrollToContact}
+            className="btn btn-primary"
+          >
+            Let&apos;s Work Together
+            <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
