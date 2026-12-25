@@ -35,10 +35,8 @@ function App() {
       {/* Projects Gallery Section (Full-bleed) */}
       <Projects />
 
-      {/* Contact Form Section */}
-      <div className="site-container">
-        <Contact />
-      </div>
+      {/* Contact Section (Full-bleed) */}
+      <Contact />
     </Layout>
   );
 }
