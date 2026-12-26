@@ -6,7 +6,7 @@
     "node": ">=23.10.0"
   },
   "scripts": {
-    "start": "node --no-warnings src/index.js",
+    "start": "node --env-file-if-exists=.env --no-warnings src/index.js",
     "seed": "node --no-warnings src/seed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

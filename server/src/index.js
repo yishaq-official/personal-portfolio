@@ -1,7 +1,7 @@
+const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const {
-  DB_PATH,
   listProjects,
   createProject,
   updateProject,
@@ -13,13 +13,16 @@ const {
   createMessage,
   listMessages,
   deleteMessage,
-  exportAllData
+  exportAllData,
+  getStats
 } = require('./models');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'yishaq123';
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'yishaq-dev-token-9992384';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+const adminConfigured = Boolean(ADMIN_PASSWORD && ADMIN_TOKEN);
+
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
@@ -28,11 +31,43 @@ const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '25mb' }));
 
+// Constant-time string comparison using SHA-256 digests so lengths always match
+const safeEqual = (input, secret) => {
+  if (typeof input !== 'string' || typeof secret !== 'string' || !secret) {
+    return false;
+  }
+  const digestA = crypto.createHash('sha256').update(input).digest();
+  const digestB = crypto.createHash('sha256').update(secret).digest();
+  return crypto.timingSafeEqual(digestA, digestB);
+};
+
+// Lightweight in-memory login rate limiter (10 failed attempts / 15 min / IP)
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 10;
+const loginAttempts = new Map();
+
+const getRateLimitState = (ip) => {
+  const now = Date.now();
+  const entry = loginAttempts.get(ip);
+  if (!entry || now - entry.windowStart > LOGIN_WINDOW_MS) {
+    return { count: 0, windowStart: now };
+  }
+  return entry;
+};
+
 const verifyAdmin = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader === `Bearer ${ADMIN_TOKEN}`) {
+  if (!adminConfigured) {
+    return res.status(503).json({
+      error: 'Admin endpoints are disabled until ADMIN_PASSWORD and ADMIN_TOKEN are configured.'
+    });
+  }
+
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/);
+  if (match && safeEqual(match[1], ADMIN_TOKEN)) {
     return next();
   }
+
   res.status(403).json({ error: 'Access denied. Invalid credentials.' });
 };
 
@@ -57,10 +92,12 @@ const validateContact = ({ name, email, message }) => {
   return errors;
 };
 
-
-
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, database: 'sqlite', path: DB_PATH });
+  res.json({
+    ok: true,
+    database: 'sqlite',
+    timestamp: new Date().toISOString()
+  });
 });
 
 app.get('/api/projects', (req, res) => {
@@ -89,13 +126,49 @@ app.post('/api/contact', (req, res) => {
 });
 
 app.post('/api/auth/login', (req, res) => {
-  const { password } = req.body;
+  if (!adminConfigured) {
+    return res.status(503).json({
+      error: 'Admin authentication is disabled until ADMIN_PASSWORD and ADMIN_TOKEN are configured.'
+    });
+  }
 
-  if (password === ADMIN_PASSWORD) {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const state = getRateLimitState(ip);
+
+  if (state.count >= LOGIN_MAX_ATTEMPTS) {
+    return res.status(429).json({
+      error: 'Too many failed login attempts. Please try again later.'
+    });
+  }
+
+  const { password } = req.body || {};
+
+  if (safeEqual(password, ADMIN_PASSWORD)) {
+    loginAttempts.delete(ip);
     return res.json({ token: ADMIN_TOKEN });
   }
 
+  loginAttempts.set(ip, {
+    count: state.count + 1,
+    windowStart: state.windowStart
+  });
+
   res.status(401).json({ error: 'Invalid administrator password' });
+});
+
+app.get('/api/admin/stats', verifyAdmin, (req, res) => {
+  const mem = process.memoryUsage();
+  res.json({
+    ok: true,
+    timestamp: new Date().toISOString(),
+    nodeVersion: process.version,
+    uptimeSeconds: Math.round(process.uptime()),
+    memoryMb: {
+      rss: Math.round((mem.rss / 1024 / 1024) * 10) / 10,
+      heapUsed: Math.round((mem.heapUsed / 1024 / 1024) * 10) / 10
+    },
+    ...getStats()
+  });
 });
 
 app.get('/api/admin/export', verifyAdmin, (req, res) => {
@@ -188,5 +261,7 @@ app.delete('/api/admin/messages/:id', verifyAdmin, (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Backend Server listening at http://localhost:${PORT}`);
-  console.log(`SQLite database: ${DB_PATH}`);
+  if (!adminConfigured) {
+    console.warn('Warning: ADMIN_PASSWORD or ADMIN_TOKEN not set — admin endpoints are disabled.');
+  }
 });

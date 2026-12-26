@@ -330,6 +330,42 @@ function exportAllData() {
   };
 }
 
+function getStats() {
+  const projectCount = db.prepare('SELECT COUNT(*) AS count FROM projects').get().count;
+  const experienceCount = db.prepare('SELECT COUNT(*) AS count FROM experiences').get().count;
+  const messageCount = db.prepare('SELECT COUNT(*) AS count FROM messages').get().count;
+  const latestMessage = db
+    .prepare('SELECT createdAt FROM messages ORDER BY datetime(createdAt) DESC, id DESC LIMIT 1')
+    .get();
+  const categories = db
+    .prepare('SELECT category, COUNT(*) AS count FROM projects GROUP BY category ORDER BY count DESC')
+    .all();
+
+  let dbSizeBytes = 0;
+  try {
+    dbSizeBytes = fs.statSync(DB_PATH).size;
+  } catch {
+    dbSizeBytes = 0;
+  }
+
+  return {
+    database: {
+      type: 'sqlite',
+      sizeBytes: dbSizeBytes
+    },
+    counts: {
+      projects: Number(projectCount),
+      experiences: Number(experienceCount),
+      messages: Number(messageCount)
+    },
+    projectsByCategory: categories.map((row) => ({
+      category: row.category || 'Uncategorized',
+      count: Number(row.count)
+    })),
+    latestMessageAt: latestMessage ? latestMessage.createdAt : null
+  };
+}
+
 function resetAndSeed() {
   db.exec('DELETE FROM messages; DELETE FROM projects; DELETE FROM experiences;');
   defaultProjects.forEach((project) => createProject(project, project.id));
@@ -352,5 +388,6 @@ module.exports = {
   listMessages,
   deleteMessage,
   exportAllData,
+  getStats,
   resetAndSeed
 };
