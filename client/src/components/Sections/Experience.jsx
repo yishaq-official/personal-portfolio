@@ -59,10 +59,14 @@ export default function Experience() {
   const [expandedIds, setExpandedIds] = useState({ 1: true });
 
   useEffect(() => {
+    let timedOut = false;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
 
-    fetch(apiUrl('/api/experience'), { signal: controller.signal })
+    fetch(apiUrl('/api/experience'), { signal: controller.signal, cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch experiences API');
         return res.json();
@@ -76,7 +80,9 @@ export default function Experience() {
       })
       .catch((err) => {
         clearTimeout(timeoutId);
-        if (err.name !== 'AbortError') {
+        if (timedOut) {
+          console.warn('Experience endpoint timed out after 15s, serving local fallback data.');
+        } else if (err.name !== 'AbortError') {
           console.warn('Experience endpoint failed, serving local fallback data:', err.message);
         }
         setLoading(false);

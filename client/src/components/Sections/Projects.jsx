@@ -171,10 +171,14 @@ export default function Projects() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let timedOut = false;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
 
-    fetch(apiUrl('/api/projects'), { signal: controller.signal })
+    fetch(apiUrl('/api/projects'), { signal: controller.signal, cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch projects API');
         return res.json();
@@ -188,7 +192,9 @@ export default function Projects() {
       })
       .catch((err) => {
         clearTimeout(timeoutId);
-        if (err.name !== 'AbortError') {
+        if (timedOut) {
+          console.warn('Projects endpoint timed out after 15s, serving local fallback data.');
+        } else if (err.name !== 'AbortError') {
           console.warn('Projects endpoint failed, serving local fallback data:', err.message);
         }
         setLoading(false);

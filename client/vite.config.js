@@ -5,7 +5,15 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    react(), 
-    tailwindcss()
+    react(),
+    tailwindcss(),
   ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://yishaq-portfolio.vercel.app',
+        changeOrigin: true,
+      },
+    },
+  },
 })
