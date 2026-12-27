@@ -56,11 +56,15 @@ export default function Header() {
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
-          className="flex items-center gap-3 shrink-0"
+          className="group flex items-center gap-3 shrink-0"
           aria-label="Yishaq Damtew — Home"
         >
-          <span className="text-[1.5rem] font-extrabold tracking-[-0.06em] leading-none text-ink">
-            Y<span className="text-ink-muted">D</span>
+          <span className="w-9 h-9 rounded-[10px] overflow-hidden border border-border-line bg-black shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+            <img
+              src="/logo.jpg"
+              alt="YD logo"
+              className="w-full h-full object-cover scale-[1.45] grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"
+            />
           </span>
           <span className="flex flex-col leading-[1.15]">
             <strong className="text-[0.9rem] font-bold text-ink">Yishaq Damtew</strong>
