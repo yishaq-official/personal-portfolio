@@ -4,3 +4,6 @@ DEPLOYMENT.md
 index.html
 styles.css
 yishaq_damtew_portfolio.html
+.neon
+node_modules/
+.env.local
