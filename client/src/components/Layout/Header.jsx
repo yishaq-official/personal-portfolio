@@ -10,7 +10,8 @@ const NAV_LINKS = [
   { name: 'Contact', href: '#contact' },
 ];
 
-const RESUME_HREF = 'mailto:yishaq.official@gmail.com?subject=Request%20for%20Resume';
+const RESUME_HREF = '/Yishaq_Damtew_CV.pdf';
+const RESUME_FILENAME = 'Yishaq_Damtew_CV.pdf';
 
 export default function Header() {
   const [activeHref, setActiveHref] = useState('#home');
@@ -101,7 +102,11 @@ export default function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <a href={RESUME_HREF} className="btn btn-primary btn-sm hidden sm:inline-flex">
+          <a
+            href={RESUME_HREF}
+            download={RESUME_FILENAME}
+            className="btn btn-primary btn-sm hidden sm:inline-flex"
+          >
             Download Resume
             <Download className="w-3.5 h-3.5" strokeWidth={2.4} />
           </a>
@@ -140,7 +145,11 @@ export default function Header() {
               );
             })}
 
-            <a href={RESUME_HREF} className="btn btn-primary btn-sm mt-3 w-full sm:hidden">
+            <a
+              href={RESUME_HREF}
+              download={RESUME_FILENAME}
+              className="btn btn-primary btn-sm mt-3 w-full sm:hidden"
+            >
               Download Resume
               <Download className="w-3.5 h-3.5" strokeWidth={2.4} />
             </a>
